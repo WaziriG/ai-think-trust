@@ -1,8 +1,8 @@
 // Single source of truth for the AI Think Trust session schedule.
 //
-// Confirmed Aug 24 2026 against the calendar invites. All run 11:00a-12:00p CT.
-// Note: the calendar organizer is whoever created the invite (Patty for Sept 9,
-// Jasmine for the rest) and is NOT the presenter. Waz presents Sept 9.
+// Sept 9 and Oct 15 ran as listed. Nov 18 and Dec 9 times are not locked yet
+// (Oct 20 2026); their iso is set late in the day so they stay "upcoming"
+// through the date. Mirror every change in public/dive/index.html (WEBINARS).
 //
 // WEBINAR is derived, not typed in. It always resolves to the next upcoming
 // session, so the site cannot go stale the way the hardcoded July 8 entry did.
@@ -32,23 +32,23 @@ export const SESSIONS: Session[] = [
     registrationUrl: "https://www.linkedin.com/company/ai-think-trust/",
   },
   {
-    iso: "2026-10-14T11:00:00-05:00",
-    dateLabel: "October 14",
-    time: "11:00 AM CT",
+    iso: "2026-10-15T10:00:00-05:00",
+    dateLabel: "October 15",
+    time: "10:00 AM CT",
     title: "October Session",
     registrationUrl: "",
   },
   {
-    iso: "2026-11-18T11:00:00-06:00",
+    iso: "2026-11-18T23:00:00-06:00",
     dateLabel: "November 18",
-    time: "11:00 AM CT",
+    time: "Time to be confirmed",
     title: "November Session",
     registrationUrl: "",
   },
   {
-    iso: "2026-12-09T11:00:00-06:00",
+    iso: "2026-12-09T23:00:00-06:00",
     dateLabel: "December 9",
-    time: "11:00 AM CT",
+    time: "Time to be confirmed",
     title: "December Session",
     registrationUrl: "",
   },
