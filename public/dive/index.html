@@ -221,6 +221,14 @@
   .ait-cta:hover { transform: translateY(-2px); }
   .ait-cta[aria-disabled="true"] { background: transparent; color: var(--sc-ink-soft);
     border: 1px solid var(--ait-line); pointer-events: none; }
+  /* first screen: next session + quiz (Nov 21 2026) */
+  .ait-hero-next { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
+  .ait-hero-next__when { flex-basis: 100%; margin: 0; font-size: 16px; color: var(--sc-ink); line-height: 1.5; }
+  .ait-hero-next__when span { font-family: var(--sc-font-mono); font-size: 12px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--sc-accent); margin-right: 8px; }
+  .ait-hero-next__when i { font-style: normal; color: var(--sc-ink-soft); margin-left: 6px; }
+  .ait-hero-quiz { color: var(--sc-ink); font-size: 16px; text-decoration: underline;
+    text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
   .ait-close__meta { font-family: var(--sc-font-mono); font-size: 12px; letter-spacing: 0.12em;
     text-transform: uppercase; color: var(--sc-ink-soft); margin: 10px 0 0; }
   /* the two social links measured 64x13 and 56x13, under the 44px tap target */
@@ -353,8 +361,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- 1 · the promise, said in their own words -->
     <div class="sc-copy sc-copy--lead" data-sc-copy data-sc-window="hero">
       <h1 class="sc-display sc-display--xl ait-h1">The Answers Aren't<em>At The Surface.</em></h1>
-      <p class="sc-lede ait-lede">So four of us went down and got them. Four different corners of AI,
-        learned on real businesses.</p>
+      <p class="sc-lede ait-lede">Four practitioners who build with AI on real businesses. We open the
+        room to operators like you: one free hour, no pitch, and you leave with something you can
+        use on Monday.</p>
+      <!-- Daniel, Nov 11 2026: nine scrolls before anything a stranger could act on.
+           The next session and the quiz now sit on the first screen; the close
+           below repeats them for anyone who takes the whole dive. -->
+      <div class="ait-hero-next">
+        <p class="ait-hero-next__when"><span>Next session</span> <b id="ait-hero-date">&nbsp;</b>
+          <i id="ait-hero-time">&nbsp;</i></p>
+        <a class="ait-cta" id="ait-hero-cta" href="#" aria-disabled="true"><span id="ait-hero-label">Join the next session</span></a>
+        <a class="ait-hero-quiz" href="/quiz">Or take the two-minute quiz &rarr;</a>
+      </div>
     </div>
 
     <!-- 2 · the problem, plainly -->
@@ -651,13 +669,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }).join(' and ')
     : '';
 
-  if (next.url) {
-    cta.href = next.url;
-    cta.removeAttribute('aria-disabled');
-    document.getElementById('ait-cta-label').textContent = next.cta || 'Join the next session';
-  } else {
-    document.getElementById('ait-cta-label').textContent = 'Registration opens shortly';
-  }
+  var heroCta = document.getElementById('ait-hero-cta');
+  document.getElementById('ait-hero-date').textContent = next.label;
+  document.getElementById('ait-hero-time').textContent = next.time;
+  [[cta, 'ait-cta-label'], [heroCta, 'ait-hero-label']].forEach(function (pair) {
+    if (!pair[0]) return;
+    var label = document.getElementById(pair[1]);
+    if (next.url) {
+      pair[0].href = next.url;
+      pair[0].removeAttribute('aria-disabled');
+      label.textContent = next.cta || 'Join the next session';
+    } else {
+      label.textContent = 'Registration opens shortly';
+    }
+  });
 })();
 
 ScrollCraft.mount(document);
