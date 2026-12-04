@@ -46,11 +46,15 @@ export const SESSIONS: Session[] = [
     registrationUrl: "",
   },
   {
-    iso: "2026-12-09T23:00:00-06:00",
+    // Locked Dec 4 2026: noon to 1 PM CT. iso is the END time so the session
+    // stays "next" while it is running.
+    iso: "2026-12-09T13:00:00-06:00",
     dateLabel: "December 9",
-    time: "Time to be confirmed",
-    title: "December Session",
-    registrationUrl: "",
+    time: "12:00 PM CT",
+    title: "Your Q1 AI Plan: Pick Three, Build One, Measure It",
+    blurb:
+      "Leave with three places AI can save you time next quarter, one built out step by step, and a simple way to tell whether it paid off.",
+    registrationUrl: "https://us02web.zoom.us/meeting/register/BDv8xWm2RQKXapcRJ5aL_A",
   },
 ];
 
